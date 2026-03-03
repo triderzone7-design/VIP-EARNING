@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP EARN PRO - USER PANEL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #FFD700; --bg: #000; --card: #0d0d0d; --neon: #00f2ff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg); color: white; overflow-x: hidden; }
+        .hidden { display: none !important; }
+        .digital-font { font-family: 'Orbitron', sans-serif; }
+
+        /* Modern Auth Design */
+        .auth-box { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #111, #000); }
+        .card { background: var(--card); padding: 40px 30px; border-radius: 25px; border: 1px solid #222; width: 90%; max-width: 400px; text-align: center; border-top: 5px solid var(--gold); }
+        .input-group { position: relative; margin-bottom: 20px; }
+        .input-group i { position: absolute; left: 15px; top: 15px; color: var(--gold); }
+        .input-group input { width: 100%; padding: 14px 15px 14px 45px; background: #000; border: 1px solid #333; border-radius: 12px; color: white; outline: none; transition: 0.3s; }
+        .btn-main { width: 100%; padding: 15px; background: linear-gradient(135deg, var(--gold), #8a6d3b); border: none; border-radius: 12px; color: #000; font-weight: 800; cursor: pointer; text-transform: uppercase; }
+
+        /* Dashboard UI */
+        .header { padding: 20px; background: #000; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .bal-card { margin: 20px; padding: 30px; background: #0d0d0d; border-radius: 25px; border: 1px solid #222; text-align: center; border-left: 5px solid var(--gold); }
+        
+        .task-list { padding: 0 20px 100px; }
+        .task-item { background: #0d0d0d; border: 1px solid #1a1a1a; padding: 18px; border-radius: 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+        .task-icon { color: var(--gold); font-size: 20px; width: 40px; }
+
+        .vip-box { background: #0d0d0d; border: 1px solid #222; padding: 20px; border-radius: 20px; margin-bottom: 20px; text-align: center; border-bottom: 3px solid var(--gold); }
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: #000; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #222; z-index: 2000; }
+        .nav-item { color: #555; text-align: center; cursor: pointer; font-size: 10px; }
+        .nav-item.active { color: var(--gold); }
+
+        /* Popups */
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .popup { background: #0d0d0d; border: 1px solid var(--gold); border-radius: 20px; padding: 30px; text-align: center; width: 100%; max-width: 380px; }
+        select, input { width: 100%; padding: 12px; margin-bottom: 10px; background: #000; border: 1px solid #333; color: white; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="regPage" class="auth-box">
+        <div class="card">
+            <h2 class="digital-font" style="color:var(--gold); margin-bottom:25px;">SIGN UP</h2>
+            <div class="input-group"><i class="fas fa-user"></i><input type="text" id="rName" placeholder="Full Name"></div>
+            <div class="input-group"><i class="fas fa-phone"></i><input type="number" id="rPhone" placeholder="Phone Number"></div>
+            <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="rPass" placeholder="Password"></div>
+            <button class="btn-main" onclick="doRegister()">Create Account</button>
+            <p onclick="showPage('loginPage')" style="margin-top:20px; font-size:12px; color:#666; cursor:pointer;">Already a member? Login</p>
+        </div>
+    </div>
+
+    <div id="loginPage" class="auth-box hidden">
+        <div class="card">
+            <h2 class="digital-font" style="color:var(--gold); margin-bottom:25px;">LOGIN</h2>
+            <div class="input-group"><i class="fas fa-phone"></i><input type="number" id="lPhone" placeholder="Phone Number"></div>
+            <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="lPass" placeholder="Password"></div>
+            <button class="btn-main" onclick="doLogin()">Secure Login</button>
+            <p onclick="showPage('regPage')" style="margin-top:20px; font-size:12px; color:#666; cursor:pointer;">New member? Register</p>
+        </div>
+    </div>
+
+    <div id="mainPage" class="hidden">
+        <div class="header">
+            <div><h4 id="uName" class="digital-font" style="font-size:13px;">...</h4><p id="uStatus" style="font-size:9px; color:var(--gold);"></p></div>
+            <div style="display:flex; gap:15px;">
+                <i class="fas fa-headset" style="color:var(--gold); font-size:20px;" onclick="window.open(setts.support)"></i>
+                <i class="fab fa-telegram" style="color:var(--neon); font-size:20px;" onclick="window.open(setts.tg)"></i>
+            </div>
+        </div>
+
+        <div id="homeSec">
+            <div class="bal-card">
+                <p style="font-size:10px; color:#777;">AVAILABLE BALANCE</p>
+                <h1 class="digital-font" style="color:var(--gold); font-size:35px; margin:10px 0;"><span id="uBal">0.00</span> TK</h1>
+                <div style="display:flex; gap:12px; justify-content:center; margin-top:15px;">
+                    <button class="btn-main" style="width:110px; padding:10px; font-size:11px;" onclick="openPop('depoPop')">Deposit</button>
+                    <button class="btn-main" style="width:110px; padding:10px; font-size:11px; background:none; border:1px solid var(--gold); color:var(--gold);" onclick="openPop('withPop')">Withdraw</button>
+                </div>
+            </div>
+            <div id="vipGrid" style="padding:0 20px 100px;"></div>
+        </div>
+
+        <div id="taskSec" class="hidden" style="padding:10px 0 100px;">
+            <h3 class="digital-font" style="color:var(--gold); margin:15px 20px;">DAILY TASKS</h3>
+            <div class="task-list">
+                <div class="task-item"><span><i class="fab fa-facebook task-icon"></i> Facebook</span><button onclick="window.open(setts.fb)" class="btn-main" style="width:70px; padding:8px; font-size:10px;">Visit</button></div>
+                <div class="task-item"><span><i class="fab fa-youtube task-icon"></i> YouTube</span><button onclick="window.open(setts.yt)" class="btn-main" style="width:70px; padding:8px; font-size:10px;">Visit</button></div>
+                <div class="task-item"><span><i class="fab fa-tiktok task-icon"></i> TikTok</span><button onclick="window.open(setts.tk)" class="btn-main" style="width:70px; padding:8px; font-size:10px;">Visit</button></div>
+                <div class="task-item"><span><i class="fab fa-telegram task-icon"></i> Telegram Group</span><button onclick="window.open(setts.tg)" class="btn-main" style="width:70px; padding:8px; font-size:10px;">Join</button></div>
+                <div class="task-item"><span><i class="fas fa-envelope task-icon"></i> Gmail Submission</span><button onclick="openPop('gmailPop')" class="btn-main" style="width:70px; padding:8px; font-size:10px; background:var(--neon);">Submit</button></div>
+            </div>
+        </div>
+
+        <div id="hisSec" class="hidden" style="padding:20px 20px 100px;"><h3 class="digital-font">HISTORY</h3><div id="hisList"></div></div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active" id="nH" onclick="nav('home')"><i class="fas fa-home fa-lg"></i><br>Home</div>
+            <div class="nav-item" id="nT" onclick="nav('task')"><i class="fas fa-tasks fa-lg"></i><br>Tasks</div>
+            <div class="nav-item" id="nHi" onclick="nav('his')"><i class="fas fa-history fa-lg"></i><br>History</div>
+            <div class="nav-item" onclick="location.reload()"><i class="fas fa-sign-out-alt fa-lg"></i><br>Logout</div>
+        </div>
+    </div>
+
+    <div id="depoPop" class="overlay hidden">
+        <div class="popup">
+            <h3>DEPOSIT</h3>
+            <select id="dMethod" onchange="updateDepoNum()"><option value="bkash">Bkash</option><option value="nagad">Nagad</option></select>
+            <div style="background:#000; padding:10px; border-radius:10px; border:1px dashed var(--gold); margin-bottom:10px;">
+                <span id="targetNum" style="color:gold; font-weight:bold;">Loading...</span>
+            </div>
+            <input type="number" id="dAmt" placeholder="Amount">
+            <input type="text" id="dTrx" placeholder="Trx ID">
+            <button class="btn-main" onclick="submitDepo()">Submit</button>
+            <button onclick="closePop()" style="color:red; background:none; border:none; margin-top:10px;">Cancel</button>
+        </div>
+    </div>
+
+    <div id="withPop" class="overlay hidden">
+        <div class="popup">
+            <h3>WITHDRAW</h3>
+            <select id="wMethod"><option value="bkash">Bkash</option><option value="nagad">Nagad</option></select>
+            <input type="number" id="wAmt" placeholder="Amount (Min 50)">
+            <input type="number" id="wNum" placeholder="Phone Number">
+            <button class="btn-main" onclick="submitWith()">Confirm</button>
+            <button onclick="closePop()" style="color:red; background:none; border:none; margin-top:10px;">Cancel</button>
+        </div>
+    </div>
+
+    <div id="gmailPop" class="overlay hidden">
+        <div class="popup">
+            <h3>GMAIL SUBMIT</h3>
+            <input type="text" id="gName" placeholder="Gmail Name">
+            <input type="text" id="gCode" placeholder="Code/Screen Name">
+            <button class="btn-main" onclick="submitGmailTask()">Confirm Submit</button>
+            <button onclick="closePop()" style="color:red; background:none; border:none; margin-top:10px;">Cancel</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script>
+        const firebaseConfig = { 
+            apiKey: "AIzaSyDD4yRfcydoS3P0STJRH06PZTs6I9wRHko",
+            databaseURL: "https://vipearnpro-c021c-default-rtdb.firebaseio.com" 
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        let uBal=0, uVip=0, uVipDate=0, uLastClaim=0, userPhone="", setts={};
+        const vips = { 1:{p:110, d:20}, 2:{p:220, d:37}, 3:{p:330, d:55}, 4:{p:440, d:70}, 5:{p:550, d:86} };
+
+        db.ref('settings').on('value', s => { setts = s.val() || {}; updateDepoNum(); });
+
+        function showPage(id) {
+            ['regPage','loginPage','mainPage'].forEach(p => document.getElementById(p).classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function doRegister() {
+            const p = document.getElementById('rPhone').value, n = document.getElementById('rName').value, ps = document.getElementById('rPass').value;
+            if(!p || !n || !ps) return alert("All fields required!");
+            db.ref('users/'+p).set({ name:n, pass:ps, balance:0, vip:0, last_claim:0, vip_date:0 }).then(() => showPage('loginPage'));
+        }
+
+        function doLogin() {
+            const p = document.getElementById('lPhone').value, ps = document.getElementById('lPass').value;
+            db.ref('users/'+p).on('value', s => {
+                const d = s.val();
+                if(d && d.pass == ps) {
+                    userPhone = p; uBal=d.balance; uVip=d.vip; uVipDate=d.vip_date; uLastClaim=d.last_claim;
+                    document.getElementById('uName').innerText = d.name.toUpperCase();
+                    document.getElementById('uBal').innerText = uBal.toFixed(2);
+                    if(uVipDate > 0 && Date.now() > uVipDate) db.ref('users/'+userPhone).update({ vip:0, vip_date:0 });
+                    document.getElementById('uStatus').innerText = "VIP " + uVip + " MEMBER";
+                    renderVips(); showPage('mainPage');
+                } else if(d) alert("Wrong Password!");
+            });
+        }
+
+        function renderVips() {
+            const grid = document.getElementById('vipGrid'); grid.innerHTML = "";
+            Object.keys(vips).forEach(k => {
+                const v = vips[k];
+                let btn = uVip == 0 ? `<button class="btn-main" onclick="buyVip(${k},${v.p})">Purchase</button>` : (uVip == k ? (Date.now()-uLastClaim >= 86400000 ? `<button class="btn-main" onclick="claimDaily(${v.d})">Claim Daily</button>` : `<button class="btn-main" style="opacity:0.3" disabled>Wait 24h</button>`) : `<button class="btn-main" style="opacity:0.2" disabled>Locked</button>`);
+                grid.innerHTML += `<div class="vip-box"><h3 class="digital-font">VIP ${k}</h3><p style="font-size:12px; margin:5px 0;">Price: ${v.p} | Daily: ${v.d}</p>${btn}</div>`;
+            });
+        }
+
+        function buyVip(v,p) { if(uBal>=p) db.ref('users/'+userPhone).update({balance:uBal-p, vip:v, vip_date:Date.now() + (30 * 86400000)}); else alert("Low Balance!"); }
+        function claimDaily(amt) { db.ref('users/'+userPhone).update({balance:uBal+amt, last_claim:Date.now()}).then(()=>alert("Claimed!")); }
+
+        function updateDepoNum() {
+            const m = document.getElementById('dMethod').value;
+            document.getElementById('targetNum').innerText = m === 'bkash' ? (setts.bkash || "Not Set") : (setts.nagad || "Not Set");
+        }
+
+        function submitDepo() {
+            const a = document.getElementById('dAmt').value, t = document.getElementById('dTrx').value, m = document.getElementById('dMethod').value;
+            db.ref('requests/deposits').push({user:userPhone, amount:a, trx:t, method:m, status:'Pending'});
+            db.ref('user_history/'+userPhone).push({type:'Deposit ('+m+')', amount:a, status:'Pending'});
+            alert("Sent! Please wait."); closePop();
+        }
+
+        function submitWith() {
+            const a = Number(document.getElementById('wAmt').value), n = document.getElementById('wNum').value, m = document.getElementById('wMethod').value;
+            if(uBal < a || a < 50) return alert("Low Balance!");
+            db.ref('requests/withdrawals').push({user:userPhone, amount:a, number:n, method:m, status:'Pending'});
+            db.ref('users/'+userPhone).update({balance:uBal-a});
+            db.ref('user_history/'+userPhone).push({type:'Withdraw ('+m+')', amount:a, status:'Pending'});
+            alert("Requested!"); closePop();
+        }
+
+        function submitGmailTask() {
+            const name = document.getElementById('gName').value, code = document.getElementById('gCode').value;
+            if(!name || !code) return alert("Fill all!");
+            db.ref('tasks/gmail').push({user:userPhone, gmailName:name, code:code}).then(()=>{ alert("Submitted!"); closePop(); });
+        }
+
+        function nav(tab) {
+            ['homeSec','taskSec','hisSec'].forEach(s => document.getElementById(s).classList.add('hidden'));
+            ['nH','nT','nHi'].forEach(n => document.getElementById(n).classList.remove('active'));
+            document.getElementById(tab+'Sec').classList.remove('hidden');
+            document.getElementById('n'+tab.charAt(0).toUpperCase()+(tab=='his'?'i':'')).classList.add('active');
+            if(tab=='his') loadHistory();
+        }
+
+        function loadHistory() {
+            const list = document.getElementById('hisList'); list.innerHTML = "";
+            db.ref('user_history/'+userPhone).on('value', s => {
+                list.innerHTML = "";
+                s.forEach(h => { const d = h.val(); list.innerHTML = `<div style="background:#111; padding:12px; margin-bottom:8px; border-radius:12px;"><b>${d.type}</b>: ${d.amount} TK | <span style="color:${d.status=='Complete'?'lime':'orange'}">${d.status}</span></div>` + list.innerHTML; });
+            });
+        }
+        function openPop(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closePop() { document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); }
+    </script>
+</body>
+</html>
